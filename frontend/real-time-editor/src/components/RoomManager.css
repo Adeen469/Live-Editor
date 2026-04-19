@@ -1,0 +1,542 @@
+.room-manager {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    color: var(--text-primary);
+    font-family: var(--sans);
+}
+
+.room-manager-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.room-manager-header h2 {
+    font-size: 2rem;
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+}
+
+.room-manager-header p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+.logout-btn {
+    display: block;
+    max-width: 300px;
+    margin: 1.5rem auto 0;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 77, 106, 0.12);
+    color: var(--red);
+    border: 1px solid rgba(255, 77, 106, 0.2);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: rgba(255, 77, 106, 0.2);
+    border-color: var(--red);
+    transform: translateY(-1px);
+}
+
+.room-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    background: var(--bg-tertiary);
+    padding: 0.25rem;
+    border-radius: 12px;
+}
+
+.tab {
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab.active {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.tab:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-content {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    border-radius: 12px;
+    color: var(--text-primary);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-light);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-group input:disabled {
+    background: var(--bg-card);
+    cursor: not-allowed;
+}
+
+.form-group small {
+    display: block;
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.action-btn {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.action-btn.primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.25);
+}
+
+.action-btn.primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.35);
+}
+
+.action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error-message {
+    background: #ff4444;
+    color: white;
+    padding: 0.875rem 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.room-created {
+    text-align: center;
+}
+
+.success-icon {
+    width: 60px;
+    height: 60px;
+    background: #4caf50;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+    animation: scaleIn 0.5s ease;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.room-created h3 {
+    color: var(--text-primary);
+    margin: 0 0 1.5rem 0;
+}
+
+.room-id-display {
+    background: var(--bg-tertiary);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    border: 1px dashed var(--accent);
+}
+
+.room-id-display label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.room-id-value {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: center;
+}
+
+.room-id-value code {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--mono);
+    letter-spacing: 2px;
+}
+
+.copy-btn {
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.3s ease;
+}
+
+.copy-btn:hover {
+    background: var(--accent-light);
+}
+
+.help-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 1rem 0 1.5rem 0;
+}
+
+/* ── RESPONSIVE DESIGN ── */
+
+/* Tablets and smaller screens */
+@media (max-width: 768px) {
+    .room-manager {
+        max-width: 90vw;
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+    
+    .room-manager-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .room-manager-header p {
+        font-size: 0.9rem;
+    }
+    
+    .logout-btn {
+        max-width: 100%;
+        margin: 1rem auto 0;
+        padding: 0.7rem 1.25rem;
+    }
+    
+    .room-tabs {
+        gap: 0.25rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .tab {
+        padding: 0.65rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .tab-content {
+        padding: 1.5rem;
+    }
+    
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    
+    .form-group label {
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+    }
+    
+    .form-group input {
+        padding: 0.65rem 0.875rem;
+        font-size: 16px;
+    }
+    
+    .action-btn {
+        padding: 0.75rem 1.25rem;
+        font-size: 0.95rem;
+    }
+    
+    .room-id-display {
+        padding: 1.25rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .room-id-value code {
+        font-size: 1.5rem;
+        letter-spacing: 1.5px;
+    }
+    
+    .success-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.7rem;
+    }
+    
+    .room-created h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* Smartphones */
+@media (max-width: 480px) {
+    .room-manager {
+        max-width: 100%;
+        width: 100%;
+        padding: 1.25rem;
+        border-radius: 8px;
+        margin: 0;
+    }
+    
+    .room-manager-header h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .room-manager-header p {
+        font-size: 0.8rem;
+    }
+    
+    .logout-btn {
+        max-width: 100%;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+        margin: 0.75rem auto 0;
+    }
+    
+    .room-tabs {
+        gap: 0.2rem;
+        margin-bottom: 1rem;
+        padding: 0.15rem;
+    }
+    
+    .tab {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem;
+        border-radius: 8px;
+    }
+    
+    .tab-content {
+        padding: 1.25rem;
+        border-radius: 10px;
+    }
+    
+    .form-group {
+        margin-bottom: 0.75rem;
+    }
+    
+    .form-group label {
+        font-size: 0.85rem;
+        margin-bottom: 0.3rem;
+    }
+    
+    .form-group input {
+        padding: 0.6rem 0.75rem;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+    
+    .form-group small {
+        font-size: 0.75rem;
+        margin-top: 0.3rem;
+    }
+    
+    .action-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        border-radius: 6px;
+    }
+    
+    .error-message {
+        padding: 0.65rem 0.875rem;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .room-id-display {
+        padding: 1rem;
+        margin-bottom: 0.5rem;
+        border-radius: 10px;
+    }
+    
+    .room-id-display label {
+        font-size: 0.75rem;
+    }
+    
+    .room-id-value {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .room-id-value code {
+        font-size: 1.25rem;
+        letter-spacing: 1px;
+        word-break: break-all;
+    }
+    
+    .copy-btn {
+        width: 100%;
+        padding: 0.6rem 0.75rem;
+        font-size: 0.8rem;
+    }
+    
+    .help-text {
+        font-size: 0.8rem;
+        margin: 0.75rem 0 1rem 0;
+    }
+    
+    .success-icon {
+        width: 45px;
+        height: 45px;
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .room-created h3 {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+    }
+}
+
+/* Very Small Phones */
+@media (max-width: 360px) {
+    .room-manager {
+        padding: 1rem;
+    }
+    
+    .room-manager-header h2 {
+        font-size: 1.1rem;
+    }
+    
+    .room-manager-header p {
+        font-size: 0.75rem;
+    }
+    
+    .tab {
+        padding: 0.4rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .tab-content {
+        padding: 1rem;
+    }
+    
+    .action-btn {
+        padding: 0.6rem 0.75rem;
+        font-size: 0.85rem;
+    }
+    
+    .room-id-value code {
+        font-size: 1.1rem;
+        letter-spacing: 0.5px;
+    }
+    
+    .error-message {
+        font-size: 0.8rem;
+    }
+}
+
+/* Landscape mode */
+@media (max-height: 600px) and (orientation: landscape) {
+    .room-manager {
+        padding: 1rem;
+        margin: auto 0;
+    }
+    
+    .room-manager-header h2 {
+        font-size: 1.3rem;
+        margin-bottom: 0.25rem;
+    }
+    
+    .room-tabs {
+        margin-bottom: 1rem;
+    }
+    
+    .tab {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .tab-content {
+        padding: 1rem;
+    }
+    
+    .form-group {
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+}
