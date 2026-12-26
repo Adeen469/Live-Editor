@@ -1,5 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import "./FileTree.css";
+import { API_URL } from '../config.js';
+import {
+  CircleCheck, CircleX, TriangleAlert, Info, Keyboard, ChevronRight,
+  Folder, FolderOpen, File, FileCode2, Atom, Braces, Globe, Palette,
+  FileJson2, FileText, Database, Coffee, Cog, Terminal, KeyRound, Package,
+  Pencil, FolderInput, Trash2, FilePlus2, FolderPlus, Search, X,
+} from "lucide-react";
 
 // ── Toast Notification ──
 const Toast = ({ message, type = "info", onClose }) => {
@@ -26,15 +33,16 @@ const Toast = ({ message, type = "info", onClose }) => {
     success: "#6ee7b7",
     error: "#fca5a5",
     warning: "#fcd34d",
-    info: "#c4b5fd",
-  }[type] || "#c4b5fd";
+    info: "#d4d4d4",
+  }[type] || "#d4d4d4";
 
   const icons = {
-    success: "✓",
-    error: "✕",
-    warning: "⚠",
-    info: "ℹ",
+    success: CircleCheck,
+    error: CircleX,
+    warning: TriangleAlert,
+    info: Info,
   };
+  const ToastIcon = icons[type] || Info;
 
   return (
     <div style={{
@@ -56,7 +64,7 @@ const Toast = ({ message, type = "info", onClose }) => {
       maxWidth: "320px",
       zIndex: 5001,
     }}>
-      <span style={{ fontSize: "16px", fontWeight: "bold" }}>{icons[type]}</span>
+      <ToastIcon size={16} style={{ flexShrink: 0 }} />
       <span style={{ flex: 1 }}>{message}</span>
     </div>
   );
@@ -66,15 +74,15 @@ const Toast = ({ message, type = "info", onClose }) => {
 const KeyboardHelp = () => (
   <div style={{
     position: "fixed", bottom: "12px", right: "12px", zIndex: 5000,
-    background: "#0a0a12", border: "1px solid #2a2a40", borderRadius: "8px",
-    padding: "12px 16px", fontSize: "11px", color: "#9090b0",
+    background: "#0a0a0a", border: "1px solid #262626", borderRadius: "8px",
+    padding: "12px 16px", fontSize: "11px", color: "#a3a3a3",
     maxWidth: "220px", fontFamily: "monospace",
     boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
   }}>
-    <div style={{ color: "#d0d0f0", fontWeight: "bold", marginBottom: "6px" }}>⌨️ Shortcuts</div>
+    <div style={{ color: "#f5f5f5", fontWeight: "bold", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }}><Keyboard size={13} /> Shortcuts</div>
     <div style={{ lineHeight: "1.6" }}>
-      <div><span style={{ color: "#7c3aed" }}>Ctrl+N</span> New File</div>
-      <div><span style={{ color: "#7c3aed" }}>Ctrl+Shift+N</span> New Folder</div>
+      <div><span style={{ color: "#e5e5e5" }}>Ctrl+N</span> New File</div>
+      <div><span style={{ color: "#e5e5e5" }}>Ctrl+Shift+N</span> New Folder</div>
       <div><span style={{ color: "#10b981" }}>Ctrl+F</span> Search</div>
       <div><span style={{ color: "#f59e0b" }}>?</span> Toggle Help</div>
     </div>
@@ -84,28 +92,28 @@ const KeyboardHelp = () => (
 
 // ── File/Folder Icons ──
 const FILE_ICONS = {
-  js:   { icon: "📜", color: "#f7df1e", label: "JavaScript" },
-  jsx:  { icon: "⚛️",  color: "#61dafb", label: "React JSX" },
-  ts:   { icon: "📘", color: "#3178c6", label: "TypeScript" },
-  tsx:  { icon: "⚛️",  color: "#3178c6", label: "React TSX" },
-  py:   { icon: "🐍", color: "#3572a5", label: "Python" },
-  html: { icon: "🌐", color: "#e34c26", label: "HTML" },
-  css:  { icon: "🎨", color: "#563d7c", label: "CSS" },
-  scss: { icon: "🎨", color: "#c6538c", label: "SCSS" },
-  json: { icon: "📋", color: "#cbcb41", label: "JSON" },
-  md:   { icon: "📝", color: "#083fa1", label: "Markdown" },
-  sql:  { icon: "🗃️",  color: "#e38c00", label: "SQL" },
-  java: { icon: "☕", color: "#b07219", label: "Java" },
-  cpp:  { icon: "⚙️",  color: "#f34b7d", label: "C++" },
-  c:    { icon: "⚙️",  color: "#555555", label: "C" },
-  sh:   { icon: "💻", color: "#89e051", label: "Shell" },
-  env:  { icon: "🔑", color: "#ecc94b", label: "Env" },
-  txt:  { icon: "📄", color: "#9090b0", label: "Text" },
-  xml:  { icon: "📦", color: "#ff6600", label: "XML" },
+  js:   { Icon: Braces,    color: "#f7df1e", label: "JavaScript" },
+  jsx:  { Icon: Atom,      color: "#61dafb", label: "React JSX" },
+  ts:   { Icon: FileCode2, color: "#3178c6", label: "TypeScript" },
+  tsx:  { Icon: Atom,      color: "#3178c6", label: "React TSX" },
+  py:   { Icon: FileCode2, color: "#4b8bbe", label: "Python" },
+  html: { Icon: Globe,     color: "#e34c26", label: "HTML" },
+  css:  { Icon: Palette,   color: "#a074c4", label: "CSS" },
+  scss: { Icon: Palette,   color: "#c6538c", label: "SCSS" },
+  json: { Icon: FileJson2, color: "#cbcb41", label: "JSON" },
+  md:   { Icon: FileText,  color: "#a3a3a3", label: "Markdown" },
+  sql:  { Icon: Database,  color: "#e38c00", label: "SQL" },
+  java: { Icon: Coffee,    color: "#b07219", label: "Java" },
+  cpp:  { Icon: Cog,       color: "#f34b7d", label: "C++" },
+  c:    { Icon: Cog,       color: "#a3a3a3", label: "C" },
+  sh:   { Icon: Terminal,  color: "#89e051", label: "Shell" },
+  env:  { Icon: KeyRound,  color: "#ecc94b", label: "Env" },
+  txt:  { Icon: FileText,  color: "#a3a3a3", label: "Text" },
+  xml:  { Icon: Package,   color: "#ff6600", label: "XML" },
 };
 const getFileIcon = (filename) => {
   const ext = filename.split('.').pop().toLowerCase();
-  return FILE_ICONS[ext] || { icon: "📄", color: "#9090b0", label: "File" };
+  return FILE_ICONS[ext] || { Icon: File, color: "#a3a3a3", label: "File" };
 };
 
 const uniqueById = (items, idKey) => {
@@ -149,11 +157,11 @@ const Dialog = ({ title, message, input, inputPlaceholder, inputValue, onConfirm
       alignItems: "center", justifyContent: "center", zIndex: 10000,
     }}>
       <div style={{
-        background: "#0a0a12", border: "1px solid #2a2a40", borderRadius: "10px",
+        background: "#0a0a0a", border: "1px solid #262626", borderRadius: "10px",
         padding: "20px", maxWidth: "400px", width: "90%", boxShadow: "0 20px 60px rgba(0,0,0,0.8)",
       }}>
-        <h3 style={{ margin: "0 0 8px 0", color: "#e0e0ff", fontSize: "16px" }}>{title}</h3>
-        <p style={{ margin: "0 0 16px 0", color: "#9090b0", fontSize: "13px" }}>{message}</p>
+        <h3 style={{ margin: "0 0 8px 0", color: "#ffffff", fontSize: "16px" }}>{title}</h3>
+        <p style={{ margin: "0 0 16px 0", color: "#a3a3a3", fontSize: "13px" }}>{message}</p>
         
         {input && (
           <input
@@ -165,8 +173,8 @@ const Dialog = ({ title, message, input, inputPlaceholder, inputValue, onConfirm
             placeholder={inputPlaceholder}
             style={{
               width: "100%", padding: "8px 10px", margin: "0 0 16px 0",
-              background: "#1a1a2e", border: "1px solid #2a2a40", borderRadius: "6px",
-              color: "#e0e0ff", fontSize: "12px", fontFamily: "JetBrains Mono, monospace",
+              background: "#171717", border: "1px solid #262626", borderRadius: "6px",
+              color: "#ffffff", fontSize: "12px", fontFamily: "JetBrains Mono, monospace",
               boxSizing: "border-box",
             }}
           />
@@ -176,12 +184,12 @@ const Dialog = ({ title, message, input, inputPlaceholder, inputValue, onConfirm
           <button
             onClick={onCancel}
             style={{
-              padding: "6px 12px", background: "#2a2a40", border: "none",
-              borderRadius: "6px", color: "#9090b0", cursor: "pointer", fontSize: "12px",
+              padding: "6px 12px", background: "#262626", border: "none",
+              borderRadius: "6px", color: "#a3a3a3", cursor: "pointer", fontSize: "12px",
               transition: "all 0.15s",
             }}
-            onMouseEnter={e => e.currentTarget.style.background = "#3a3a55"}
-            onMouseLeave={e => e.currentTarget.style.background = "#2a2a40"}
+            onMouseEnter={e => e.currentTarget.style.background = "#404040"}
+            onMouseLeave={e => e.currentTarget.style.background = "#262626"}
           >
             Cancel
           </button>
@@ -189,8 +197,8 @@ const Dialog = ({ title, message, input, inputPlaceholder, inputValue, onConfirm
             onClick={handleConfirm}
             disabled={input && !value.trim()}
             style={{
-              padding: "6px 12px", background: isDanger ? "#ef4444" : "#7c3aed",
-              border: "none", borderRadius: "6px", color: "#fff", cursor: "pointer",
+              padding: "6px 12px", background: isDanger ? "#ef4444" : "#e5e5e5",
+              border: "none", borderRadius: "8px", color: isDanger ? "#fff" : "#000", cursor: "pointer",
               fontSize: "12px", opacity: input && !value.trim() ? 0.5 : 1,
               transition: "all 0.15s",
             }}
@@ -217,17 +225,17 @@ const ContextMenu = ({ x, y, items, onClose }) => {
   return (
     <div ref={ref} style={{
       position: "fixed", top: y, left: x, zIndex: 9999,
-      background: "#1a1a2e", border: "1px solid #3a3a55",
+      background: "#171717", border: "1px solid #404040",
       borderRadius: "8px", padding: "4px", minWidth: "160px",
       boxShadow: "0 8px 24px rgba(0,0,0,0.5)",
       animation: "fadeIn 0.1s ease",
     }}>
       {items.map((item, i) =>
         item === "---" ? (
-          <div key={i} style={{ height: "1px", background: "#2a2a40", margin: "3px 0" }} />
+          <div key={i} style={{ height: "1px", background: "#262626", margin: "3px 0" }} />
         ) : (
           <div key={i} onClick={() => { item.action(); onClose(); }} style={{
-            padding: "7px 12px", fontSize: "12px", color: item.danger ? "#ef4444" : "#d0d0f0",
+            padding: "7px 12px", fontSize: "12px", color: item.danger ? "#ef4444" : "#f5f5f5",
             borderRadius: "5px", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px",
             transition: "background 0.1s", opacity: item.disabled ? 0.5 : 1,
             pointerEvents: item.disabled ? "none" : "auto",
@@ -236,7 +244,7 @@ const ContextMenu = ({ x, y, items, onClose }) => {
           onMouseLeave={e => e.currentTarget.style.background = "transparent"}
           title={item.title}
           >
-            <span>{item.icon}</span> {item.label}
+            <span style={{ display: "inline-flex" }}>{item.icon && <item.icon size={13} />}</span> {item.label}
           </div>
         )
       )}
@@ -246,7 +254,7 @@ const ContextMenu = ({ x, y, items, onClose }) => {
 
 // ── Single File Item ──
 const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, folders, onFileStatus }) => {
-  const { icon, color } = getFileIcon(file.filename);
+  const { Icon: FileIcon, color } = getFileIcon(file.filename);
   const [dragging, setDragging] = useState(false);
   const [ctxMenu, setCtxMenu] = useState(null);
   const [renaming, setRenaming] = useState(false);
@@ -283,8 +291,8 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
   };
 
   const menuItems = [
-    { icon: "✏️", label: "Rename", action: () => setRenaming(true) },
-    { icon: "📂", label: "Move to folder", action: () => {
+    { icon: Pencil, label: "Rename", action: () => setRenaming(true) },
+    { icon: FolderInput, label: "Move to folder", action: () => {
       const folderNames = ["Root", ...folders.map(f => f.name)];
       const choice = prompt(`Move "${file.filename}" to:\n${folderNames.map((n,i) => `${i}: ${n}`).join("\n")}\n\nEnter number:`);
       if (choice === null) return;
@@ -295,7 +303,7 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
       onFileStatus?.("moved", targetFolder ? `Moved to "${targetFolder.name}"` : "Moved to root");
     }},
     "---",
-    { icon: "🗑️", label: "Delete", danger: true, action: () => {
+    { icon: Trash2, label: "Delete", danger: true, action: () => {
       if (window.confirm(`Delete "${file.filename}"?`)) {
         onDelete(file.file_id);
         onFileStatus?.("deleted", `"${file.filename}" deleted`);
@@ -308,10 +316,10 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
       <div style={{
         display: "flex", alignItems: "center", gap: "7px",
         padding: "5px 8px 5px 12px", borderRadius: "5px",
-        background: "rgba(124,58,237,0.15)", border: "1px solid #7c3aed",
+        background: "rgba(255,255,255,0.15)", border: "1px solid #e5e5e5",
         transition: "all 0.1s", userSelect: "none",
       }}>
-        <span style={{ fontSize: "13px" }}>{icon}</span>
+        <FileIcon size={14} color={color} style={{ flexShrink: 0 }} />
         <input
           ref={renameInputRef}
           type="text"
@@ -320,8 +328,8 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
           onBlur={handleRenameSubmit}
           onKeyDown={handleRenameKeyDown}
           style={{
-            flex: 1, background: "#1a1a2e", border: "1px solid #3a3a55",
-            borderRadius: "4px", padding: "2px 4px", color: "#c0c0e0",
+            flex: 1, background: "#171717", border: "1px solid #404040",
+            borderRadius: "4px", padding: "2px 4px", color: "#e5e5e5",
             fontSize: "12px", fontFamily: "JetBrains Mono, monospace",
             outline: "none",
           }}
@@ -344,8 +352,8 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
           display: "flex", alignItems: "center", gap: "7px",
           padding: "6px 8px 6px 12px",
           borderRadius: "6px", cursor: "pointer",
-          background: isActive ? "rgba(124,58,237,0.15)" : dragging ? "rgba(124,58,237,0.1)" : "transparent",
-          border: `1px solid ${isActive ? "#7c3aed" : "transparent"}`,
+          background: isActive ? "rgba(255,255,255,0.15)" : dragging ? "rgba(255,255,255,0.1)" : "transparent",
+          border: `1px solid ${isActive ? "#e5e5e5" : "transparent"}`,
           opacity: dragging ? 0.5 : 1,
           transition: "all 0.15s ease",
           userSelect: "none",
@@ -354,13 +362,13 @@ const FileItem = ({ file, isActive, onSelect, onDelete, onRename, onMoveFile, fo
         onMouseEnter={e => { if (!isActive) e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
         onMouseLeave={e => { if (!isActive) e.currentTarget.style.background = "transparent"; }}
       >
-        <span style={{ fontSize: "13px", flexShrink: 0 }}>{icon}</span>
+        <FileIcon size={14} color={color} style={{ flexShrink: 0 }} />
         <span style={{
           flex: 1, fontSize: "12px", fontFamily: "JetBrains Mono, monospace",
-          color: isActive ? "#a78bfa" : "#c0c0e0",
+          color: isActive ? "#a78bfa" : "#e5e5e5",
           overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
         }}>{file.filename}</span>
-        {isActive && <span style={{ fontSize: "10px", color: "#7c3aed", flexShrink: 0 }}>●</span>}
+        {isActive && <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#059669", flexShrink: 0 }} />}
       </div>
 
       {ctxMenu && (
@@ -402,7 +410,7 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
       onFileStatus?.("moved", `File moved to "${folder.name}"`);
     }
     if (folderId && parseInt(folderId) !== folder.folder_id) {
-      fetch(`http://localhost:5003/api/folders/${folderId}/move`, {
+      fetch(`${API_URL}/api/folders/${folderId}/move`, {
         method: "PUT", headers: { "Content-Type": "application/json" }, credentials: "include",
         body: JSON.stringify({ parent_folder_id: folder.folder_id }),
       });
@@ -427,12 +435,12 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
   };
 
   const menuItems = [
-    { icon: "📄", label: "New File", action: () => setShowDialog({ type: "newFile" }) },
-    { icon: "📁", label: "New Subfolder", action: () => setShowDialog({ type: "newFolder" }) },
+    { icon: FilePlus2, label: "New File", action: () => setShowDialog({ type: "newFile" }) },
+    { icon: FolderPlus, label: "New Subfolder", action: () => setShowDialog({ type: "newFolder" }) },
     "---",
-    { icon: "✏️", label: "Rename folder", action: () => setRenaming(true) },
+    { icon: Pencil, label: "Rename folder", action: () => setRenaming(true) },
     "---",
-    { icon: "🗑️", label: "Delete folder", danger: true, action: () => setShowDialog({ type: "deleteFolder" }) },
+    { icon: Trash2, label: "Delete folder", danger: true, action: () => setShowDialog({ type: "deleteFolder" }) },
   ];
 
   return (
@@ -451,8 +459,8 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
           display: "flex", alignItems: "center", gap: "4px",
           padding: `6px 8px 6px ${12 + depth * 12}px`,
           borderRadius: "6px", cursor: renaming ? "text" : "pointer",
-          background: dragOver ? "rgba(16,185,129,0.1)" : renaming ? "rgba(124,58,237,0.15)" : "transparent",
-          border: `1px solid ${dragOver ? "rgba(16,185,129,0.3)" : renaming ? "#7c3aed" : "transparent"}`,
+          background: dragOver ? "rgba(16,185,129,0.1)" : renaming ? "rgba(255,255,255,0.15)" : "transparent",
+          border: `1px solid ${dragOver ? "rgba(16,185,129,0.3)" : renaming ? "#e5e5e5" : "transparent"}`,
           transition: "all 0.15s ease", userSelect: "none",
           position: "relative",
         }}
@@ -461,8 +469,8 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
       >
         {renaming ? (
           <>
-            <span style={{ fontSize: "10px", color: "#5a5a78", transition: "transform 0.15s", transform: "rotate(0deg)" }}>▶</span>
-            <span style={{ fontSize: "16px" }}>📂</span>
+            <ChevronRight size={12} color="#737373" style={{ flexShrink: 0 }} />
+            <FolderOpen size={15} color="#a3a3a3" style={{ flexShrink: 0 }} />
             <input
               ref={renameInputRef}
               type="text"
@@ -472,8 +480,8 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
               onKeyDown={handleRenameKeyDown}
               onClick={e => e.stopPropagation()}
               style={{
-                flex: 1, background: "#1a1a2e", border: "1px solid #3a3a55",
-                borderRadius: "4px", padding: "2px 4px", color: "#c0c0e0",
+                flex: 1, background: "#171717", border: "1px solid #404040",
+                borderRadius: "4px", padding: "2px 4px", color: "#e5e5e5",
                 fontSize: "12px", fontFamily: "JetBrains Mono, monospace",
                 outline: "none",
               }}
@@ -481,19 +489,19 @@ const FolderItem = ({ folder, files, folders, allFolders, activeFile, onSelect, 
           </>
         ) : (
           <>
-            <span style={{ fontSize: "11px", color: "#5a5a78", transition: "transform 0.15s", transform: open ? "rotate(90deg)" : "rotate(0deg)", display: "inline-block" }}>▶</span>
-            <span style={{ fontSize: "16px", flexShrink: 0 }}>{open ? "📂" : "📁"}</span>
-            <span style={{ flex: 1, fontSize: "12px", color: "#d0d0f0", fontFamily: "JetBrains Mono, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <ChevronRight size={12} color="#737373" style={{ flexShrink: 0, transition: "transform 0.15s", transform: open ? "rotate(90deg)" : "rotate(0deg)" }} />
+            {open ? <FolderOpen size={15} color="#a3a3a3" style={{ flexShrink: 0 }} /> : <Folder size={15} color="#a3a3a3" style={{ flexShrink: 0 }} />}
+            <span style={{ flex: 1, fontSize: "12px", color: "#f5f5f5", fontFamily: "JetBrains Mono, monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {folder.name}
             </span>
-            <span style={{ fontSize: "10px", color: "#5a5a78", flexShrink: 0, marginRight: "4px" }}>{childFiles.length + childFolders.length}</span>
+            <span style={{ fontSize: "10px", color: "#737373", flexShrink: 0, marginRight: "4px" }}>{childFiles.length + childFolders.length}</span>
           </>
         )}
       </div>
 
       {/* Children */}
       {open && (
-        <div style={{ borderLeft: "1px solid #2a2a40", marginLeft: `${20 + depth * 12}px` }}>
+        <div style={{ borderLeft: "1px solid #262626", marginLeft: `${20 + depth * 12}px` }}>
           {childFolders.map(sub => (
             <FolderItem
               key={sub.folder_id}
@@ -588,7 +596,7 @@ const RootDropZone = ({ children, onDrop }) => {
         const fileId = e.dataTransfer.getData("fileId");
         if (fileId) onDrop(parseInt(fileId), null);
       }}
-      style={{ outline: over ? "1px dashed #7c3aed" : "none", borderRadius: "6px", minHeight: "20px" }}
+      style={{ outline: over ? "1px dashed #e5e5e5" : "none", borderRadius: "6px", minHeight: "20px" }}
     >
       {children}
     </div>
@@ -656,8 +664,8 @@ const FileTree = ({ files, folders, roomId, activeFile, onSelectFile, onCreateFi
   }, []);
 
   const rootMenuItems = [
-    { icon: "📄", label: "New File", action: () => setShowDialog({ type: "newFile" }) },
-    { icon: "📁", label: "New Folder", action: () => setShowDialog({ type: "newFolder" }) },
+    { icon: FilePlus2, label: "New File", action: () => setShowDialog({ type: "newFile" }) },
+    { icon: FolderPlus, label: "New Folder", action: () => setShowDialog({ type: "newFolder" }) },
   ];
 
   const hasResults = filteredFiles.length > 0 || filteredFolders.length > 0;
@@ -669,35 +677,36 @@ const FileTree = ({ files, folders, roomId, activeFile, onSelectFile, onCreateFi
       
       {/* Search Bar */}
       <div style={{
-        padding: "6px 4px", borderBottom: "1px solid #2a2a40",
+        padding: "6px 4px", borderBottom: "1px solid #262626",
         display: "flex", gap: "4px", alignItems: "center",
       }}>
+        <Search size={13} color="#737373" style={{ flexShrink: 0, marginLeft: "4px" }} />
         <input
           data-filetree-search
           type="text"
-          placeholder="🔍 Search files..."
+          placeholder="Search files..."
           value={searchQuery}
           onChange={e => setSearchQuery(e.target.value)}
           onContextMenu={e => e.stopPropagation()}
           style={{
-            flex: 1, background: "#1a1a2e", border: "1px solid #2a2a40",
-            borderRadius: "4px", padding: "4px 8px", color: "#c0c0e0",
+            flex: 1, background: "#171717", border: "1px solid #262626",
+            borderRadius: "4px", padding: "4px 8px", color: "#e5e5e5",
             fontSize: "11px", fontFamily: "JetBrains Mono, monospace",
             outline: "none",
           }}
-          onFocus={e => e.currentTarget.style.borderColor = "#7c3aed"}
-          onBlur={e => e.currentTarget.style.borderColor = "#2a2a40"}
+          onFocus={e => e.currentTarget.style.borderColor = "#e5e5e5"}
+          onBlur={e => e.currentTarget.style.borderColor = "#262626"}
         />
         {isFiltering && (
           <button
             onClick={() => setSearchQuery("")}
             title="Clear search"
             style={{
-              background: "transparent", border: "none", color: "#5a5a78",
+              background: "transparent", border: "none", color: "#737373",
               cursor: "pointer", fontSize: "12px", padding: "2px 4px",
             }}
           >
-            ✕
+            <X size={13} />
           </button>
         )}
       </div>
@@ -705,8 +714,8 @@ const FileTree = ({ files, folders, roomId, activeFile, onSelectFile, onCreateFi
       <div onContextMenu={handleRootCtx} style={{ flex: 1, overflowY: "auto", padding: "4px" }}>
         <RootDropZone onDrop={onMoveFile}>
           {isFiltering && !hasResults ? (
-            <div style={{ textAlign: "center", color: "#3a3a55", fontSize: "12px", padding: "20px 10px" }}>
-              <div style={{ fontSize: "24px", marginBottom: "6px" }}>🔍</div>
+            <div style={{ textAlign: "center", color: "#404040", fontSize: "12px", padding: "20px 10px" }}>
+              <div style={{ marginBottom: "6px", display: "flex", justifyContent: "center" }}><Search size={24} color="#404040" /></div>
               <p>No files or folders match "{searchQuery}"</p>
             </div>
           ) : (
@@ -746,10 +755,10 @@ const FileTree = ({ files, folders, roomId, activeFile, onSelectFile, onCreateFi
         </RootDropZone>
 
         {!isFiltering && files.length === 0 && folders.length === 0 && (
-          <div style={{ textAlign: "center", color: "#3a3a55", fontSize: "12px", padding: "20px 10px" }}>
-            <div style={{ fontSize: "28px", marginBottom: "6px" }}>📂</div>
+          <div style={{ textAlign: "center", color: "#404040", fontSize: "12px", padding: "20px 10px" }}>
+            <div style={{ marginBottom: "6px", display: "flex", justifyContent: "center" }}><FolderOpen size={28} color="#404040" /></div>
             Right-click to create a file or folder
-            <div style={{ fontSize: "10px", marginTop: "8px", color: "#2a2a40" }}>Press ? for keyboard shortcuts</div>
+            <div style={{ fontSize: "10px", marginTop: "8px", color: "#262626" }}>Press ? for keyboard shortcuts</div>
           </div>
         )}
       </div>

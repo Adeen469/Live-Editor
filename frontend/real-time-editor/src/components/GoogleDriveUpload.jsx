@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Upload, Folder, Share2, Trash2, Link as LinkIcon, Loader2 } from "lucide-react";
+import { API_URL } from '../config.js';
 
 const GoogleDriveUpload = ({ roomId, accessToken }) => {
   const [files, setFiles] = useState([]);
@@ -21,7 +22,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
       formData.append("accessToken", accessToken);
       formData.append("folderId", folderId || "");
 
-      const res = await fetch("http://localhost:5003/api/drive/upload", {
+      const res = await fetch(`${API_URL}/api/drive/upload`, {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -47,7 +48,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
 
     try {
       const res = await fetch(
-        `http://localhost:5003/api/drive/list?accessToken=${accessToken}&folderId=${folderId || ""}`,
+        `${API_URL}/api/drive/list?accessToken=${accessToken}&folderId=${folderId || ""}`,
         { credentials: "include" }
       );
       const data = await res.json();
@@ -66,7 +67,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5003/api/drive/create-folder", {
+      const res = await fetch(`${API_URL}/api/drive/create-folder`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -97,7 +98,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
     }
 
     try {
-      const res = await fetch("http://localhost:5003/api/drive/share", {
+      const res = await fetch(`${API_URL}/api/drive/share`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -127,7 +128,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
 
     try {
       const res = await fetch(
-        `http://localhost:5003/api/drive/delete/${fileId}?accessToken=${accessToken}`,
+        `${API_URL}/api/drive/delete/${fileId}?accessToken=${accessToken}`,
         { method: "DELETE", credentials: "include" }
       );
       const data = await res.json();
@@ -317,7 +318,7 @@ const GoogleDriveUpload = ({ roomId, accessToken }) => {
                 borderRadius: "4px",
                 background: "var(--accent)",
                 border: "none",
-                color: "#0a0c0f",
+                color: "#000000",
                 cursor: "pointer",
                 fontSize: "10px",
               }}

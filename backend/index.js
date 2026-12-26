@@ -34,7 +34,7 @@ const dbFileUpload = multer({
 
 
 app.use(cors({
-  origin: "http://localhost:4000", // Restrict origin for credentials
+  origin: process.env.FRONTEND_URL || "http://localhost:4000", // Restrict origin for credentials
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
 }));
@@ -46,7 +46,7 @@ app.use("/api/uploads", uploadsRoutes);
 
 // Create session middleware instance for reuse
 const sessionMiddleware = session({
-  secret: 'secret_key_should_be_in_env',
+  secret: process.env.SESSION_SECRET || 'dev-only-change-me',
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -96,7 +96,7 @@ app.use('/api/rooms', roomRoutes);
 
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:4000",
+    origin: process.env.FRONTEND_URL || "http://localhost:4000",
     credentials: true
   },
 });

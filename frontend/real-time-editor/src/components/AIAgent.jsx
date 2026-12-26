@@ -10,6 +10,7 @@ import {
   Loader2,
 } from "lucide-react";
 import AiPanel from "./AiPanel";
+import { API_URL } from '../config.js';
 
  const AIAgent = ({
   code,
@@ -46,7 +47,7 @@ import AiPanel from "./AiPanel";
     setAnalysisLoading(true);
     setAnalysis(null);
     try {
-      const res = await fetch("http://localhost:5003/api/ai/analyze", {
+      const res = await fetch(`${API_URL}/api/ai/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -70,7 +71,7 @@ import AiPanel from "./AiPanel";
     setConfirmState({});
 
     try {
-      const res = await fetch("http://localhost:5003/api/ai/agent", {
+      const res = await fetch(`${API_URL}/api/ai/agent`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -159,25 +160,25 @@ import AiPanel from "./AiPanel";
 
   const actionMeta = (type) => {
     const map = {
-      edit: { color: "#00d4ff", label: "EDIT" },
-      create: { color: "#00e5a0", label: "CREATE" },
-      delete: { color: "#ff4d6a", label: "DELETE" },
-      rename: { color: "#ffd166", label: "RENAME" },
+      edit: { color: "#ffffff", label: "EDIT" },
+      create: { color: "#059669", label: "CREATE" },
+      delete: { color: "#dc2626", label: "DELETE" },
+      rename: { color: "#d97706", label: "RENAME" },
     };
-    return map[type] || { color: "#8892a4", label: String(type || "ACTION").toUpperCase() };
+    return map[type] || { color: "#a3a3a3", label: String(type || "ACTION").toUpperCase() };
   };
 
   const C = {
-    bg: "var(--vscode-sideBar-background, #252526)",
-    card: "var(--vscode-editorWidget-background, #1e1e1e)",
-    border: "var(--vscode-widget-border, #454545)",
-    borderLight: "var(--vscode-focusBorder, #007acc)",
-    accent: "var(--vscode-button-background, #0e639c)",
-    accentHover: "var(--vscode-button-hoverBackground, #1177bb)",
-    textPrimary: "var(--vscode-foreground, #cccccc)",
-    textSecondary: "var(--vscode-descriptionForeground, #9d9d9d)",
-    textMuted: "var(--vscode-textBlockQuote-border, #6b6b6b)",
-    inputBg: "var(--vscode-input-background, #3c3c3c)",
+    bg: "#0a0a0a",
+    card: "#171717",
+    border: "#262626",
+    borderLight: "#525252",
+    accent: "#ffffff",
+    accentHover: "#e5e5e5",
+    textPrimary: "#ffffff",
+    textSecondary: "#a3a3a3",
+    textMuted: "#737373",
+    inputBg: "#171717",
   };
 
   const tabBtn = (active) => ({
@@ -197,9 +198,9 @@ import AiPanel from "./AiPanel";
     width: "100%",
     padding: "6px 12px",
     background: disabled ? C.inputBg : C.accent,
-    color: "#ffffff",
+    color: disabled ? "#737373" : "#000000",
     border: "none",
-    borderRadius: "2px",
+    borderRadius: "8px",
     cursor: disabled ? "not-allowed" : "pointer",
     fontSize: "13px",
     fontWeight: "400",
@@ -267,7 +268,7 @@ import AiPanel from "./AiPanel";
               <>
                 <div style={{
                   position: "relative",
-                  borderRadius: "2px",
+                  borderRadius: "8px",
                   border: `1px solid ${C.border}`,
                   background: C.inputBg,
                   display: "flex",
@@ -329,7 +330,7 @@ import AiPanel from "./AiPanel";
                             background: "transparent",
                             border: `1px solid ${C.border}`,
                             color: C.textPrimary,
-                            borderRadius: "2px",
+                            borderRadius: "8px",
                             padding: "2px 8px",
                             fontSize: "11px",
                             cursor: "pointer"
@@ -477,7 +478,7 @@ import AiPanel from "./AiPanel";
                   </div>
                 </div>
 
-                <button onClick={runAnalysis} disabled={analysisLoading} style={{ ...fullBtn("linear-gradient(135deg, var(--accent), var(--accent-light))", analysisLoading), color: analysisLoading ? C.textMuted : "#0a0c0f" }}>
+                <button onClick={runAnalysis} disabled={analysisLoading} style={{ ...fullBtn("linear-gradient(135deg, var(--accent), var(--accent-light))", analysisLoading), color: analysisLoading ? C.textMuted : "#000000" }}>
                   {analysisLoading ? "Analyzing..." : "Analyze Current File"}
                 </button>
 

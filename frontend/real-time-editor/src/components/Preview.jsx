@@ -2,11 +2,11 @@ export default function Preview({ srcDoc, onClose }) {
   return (
     <div style={{
       position: 'absolute', top: 0, left: 0, right: 0, bottom: 0,
-      background: 'var(--bg-primary, #1e1e1e)',
+      background: 'var(--bg-primary, #000000)',
       zIndex: 100, display: 'flex', flexDirection: 'column'
     }}>
       <div style={{
-        padding: '10px 16px', background: 'var(--bg-secondary, #252526)',
+        padding: '10px 16px', background: 'var(--bg-secondary, #171717)',
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         borderBottom: '1px solid var(--border, #333)'
       }}>

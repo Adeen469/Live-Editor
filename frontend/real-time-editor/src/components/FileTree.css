@@ -1,15 +1,15 @@
 /* FileTree Responsive Styles */
 
 :root {
-  --accent: #00d4ff;
-  --bg-primary: #0a0c0f;
-  --bg-secondary: #0f1216;
-  --bg-tertiary: #151820;
-  --text-primary: #e8eaf0;
-  --text-secondary: #8892a4;
-  --text-muted: #4a5568;
-  --border: #1f2430;
-  --border-light: #2a3040;
+  --accent: #ffffff;
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-tertiary: #171717;
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --border: #262626;
+  --border-light: #404040;
 }
 
 /* Search bar styles */

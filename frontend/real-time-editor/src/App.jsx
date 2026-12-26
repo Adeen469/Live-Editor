@@ -8,10 +8,16 @@ import RoomManager from "./components/RoomManager";
 import AIAgent from "./components/AIAgent";
 import FileTree from "./components/FileTree";
 import Preview from "./components/Preview";
+import { API_URL } from './config.js';
+import Logo from "./components/Logo";
+import {
+  Menu, X, Copy, Check, Files, FilePlus2, FolderPlus, Upload,
+  Users, Play, Map as MapIcon, Save, DoorOpen, CircleUserRound, FolderOpen,
+} from "lucide-react";
 
 let socket = null;
 const getSocket = () => {
-  if (!socket) socket = io("http://localhost:5003", { withCredentials: true });
+  if (!socket) socket = io(`${API_URL}`, { withCredentials: true });
   return socket;
 };
 
@@ -86,7 +92,7 @@ const App = () => {
   };
 
   useEffect(() => {
-    fetch("http://localhost:5003/api/auth/me", { credentials: "include" })
+    fetch(`${API_URL}/api/auth/me`, { credentials: "include" })
       .then(r => { if (r.ok) return r.json(); throw new Error(); })
       .then(d => { setUser(d.user); setUserName(d.user.username); })
       .catch(() => setUser(null))
@@ -94,7 +100,7 @@ const App = () => {
   }, []);
 
   const handleLogout = async () => {
-    await fetch("http://localhost:5003/api/auth/logout", { method: "POST", credentials: "include" }).catch(console.error);
+    await fetch(`${API_URL}/api/auth/logout`, { method: "POST", credentials: "include" }).catch(console.error);
     setUser(null); setJoined(false);
   };
 
@@ -129,8 +135,8 @@ const App = () => {
   useEffect(() => {
     if (!joined || !roomId) return;
     Promise.all([
-      fetch(`http://localhost:5003/api/files/${roomId}`, { credentials: "include" }).then(r => r.json()),
-      fetch(`http://localhost:5003/api/folders/${roomId}`, { credentials: "include" }).then(r => r.json()),
+      fetch(`${API_URL}/api/files/${roomId}`, { credentials: "include" }).then(r => r.json()),
+      fetch(`${API_URL}/api/folders/${roomId}`, { credentials: "include" }).then(r => r.json()),
     ])
       .then(([filesData, foldersData]) => {
         const uniqueFiles = Array.isArray(filesData)
@@ -241,7 +247,7 @@ ${html}
     if (!filename?.trim()) return;
     setFileOpsLoading(true);
     try {
-      const res = await fetch('http://localhost:5003/api/files', {
+      const res = await fetch(`${API_URL}/api/files`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ roomId, filename: filename.trim(), content, folder_id }),
       });
@@ -265,7 +271,7 @@ ${html}
     if (files.length <= 1) { alert("Cannot delete the last file."); return; }
     setFileOpsLoading(true);
     try {
-      await fetch(`http://localhost:5003/api/files/${fileId}`, { method: 'DELETE', credentials: 'include' });
+      await fetch(`${API_URL}/api/files/${fileId}`, { method: 'DELETE', credentials: 'include' });
       setFiles(p => p.filter(f => f.file_id !== fileId));
       if (currentFile?.file_id === fileId) { setCurrentFile(null); setCode("// File deleted"); }
     } catch (err) {
@@ -280,7 +286,7 @@ ${html}
     if (!newName || newName.trim() === "") return;
     setFileOpsLoading(true);
     try {
-      await fetch(`http://localhost:5003/api/files/${fileId}/rename`, {
+      await fetch(`${API_URL}/api/files/${fileId}/rename`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ newFilename: newName }),
       });
@@ -296,7 +302,7 @@ ${html}
   const handleMoveFile = async (fileId, folder_id) => {
     setFileOpsLoading(true);
     try {
-      await fetch(`http://localhost:5003/api/files/${fileId}/move`, {
+      await fetch(`${API_URL}/api/files/${fileId}/move`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ folder_id }),
       });
@@ -309,7 +315,7 @@ ${html}
   };
 
   const handleUpdateFile = async (fileId, content) => {
-    const res = await fetch(`http://localhost:5003/api/files/${fileId}`, {
+    const res = await fetch(`${API_URL}/api/files/${fileId}`, {
       method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
       body: JSON.stringify({ content }),
     });
@@ -338,7 +344,7 @@ ${html}
     if (!name?.trim()) return;
     setFileOpsLoading(true);
     try {
-      const res = await fetch('http://localhost:5003/api/folders', {
+      const res = await fetch(`${API_URL}/api/folders`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ roomId, folderName: name.trim(), parentFolderId: parent_folder_id }),
       });
@@ -362,7 +368,7 @@ ${html}
     formData.append("filename", filename);
     formData.append("file", file, filename);
 
-    const res = await fetch("http://localhost:5003/api/uploads/upload", {
+    const res = await fetch(`${API_URL}/api/uploads/upload`, {
       method: "POST",
       credentials: "include",
       body: formData,
@@ -384,7 +390,7 @@ ${html}
   const handleDeleteFolder = async (folderId) => {
     setFileOpsLoading(true);
     try {
-      await fetch(`http://localhost:5003/api/folders/${folderId}`, { method: 'DELETE', credentials: 'include' });
+      await fetch(`${API_URL}/api/folders/${folderId}`, { method: 'DELETE', credentials: 'include' });
       setFolders(p => p.filter(f => f.folder_id !== folderId));
       setFiles(p => p.map(f => f.folder_id === folderId ? { ...f, folder_id: null } : f));
     } catch (err) {
@@ -398,7 +404,7 @@ ${html}
     if (!newName || newName.trim() === "") return;
     setFileOpsLoading(true);
     try {
-      await fetch(`http://localhost:5003/api/folders/${folderId}/rename`, {
+      await fetch(`${API_URL}/api/folders/${folderId}/rename`, {
         method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
         body: JSON.stringify({ newName }),
       });
@@ -462,7 +468,7 @@ ${html}
 
         // Step 2: Create all folders in hierarchy (Google Drive style)
         // First create root folder
-        const rootFolderRes = await fetch('http://localhost:5003/api/folders', {
+        const rootFolderRes = await fetch(`${API_URL}/api/folders`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
           body: JSON.stringify({ roomId, folderName: rootFolderName, parentFolderId: null }),
         });
@@ -483,7 +489,7 @@ ${html}
           const parentPath = parts.slice(0, -1).join('/');
           const parentFolderId = folderIdMap.get(parentPath);
 
-          const folderRes = await fetch('http://localhost:5003/api/folders', {
+          const folderRes = await fetch(`${API_URL}/api/folders`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'include',
             body: JSON.stringify({ roomId, folderName, parentFolderId }),
           });
@@ -562,7 +568,7 @@ ${html}
         onClick={() => setSidebarOpen(!sidebarOpen)}
         title="Toggle sidebar"
       >
-        {sidebarOpen ? "✕" : "☰"}
+        {sidebarOpen ? <X size={18} /> : <Menu size={18} />}
       </button>
 
       {/* Mobile Overlay */}
@@ -575,18 +581,19 @@ ${html}
 
       {/* ── LEFT SIDEBAR ── */}
       <div className={`sidebar ${sidebarOpen ? "open" : ""}`}>
+        <div className="sidebar-brand"><Logo size={30} wordmark /></div>
         <div className="room-info">
           <div className="room-label">Current Room</div>
           <div className="room-name">#{roomId}</div>
           <button className="copy-button" onClick={copyRoomId}>
-            📋 {copySuccess || "Copy Room ID"}
+            {copySuccess ? <Check size={13} /> : <Copy size={13} />} {copySuccess || "Copy Room ID"}
           </button>
         </div>
 
         {/* Explorer */}
         <div className="sidebar-section explorer-section">
           <div className="section-title">
-            <span>📁 Explorer</span>
+            <span className="section-title-label"><Files size={13} /> Explorer</span>
             <div style={{ display: "flex", gap: "4px", position: "relative" }}>
               {/* File Menu */}
               <button 
@@ -594,7 +601,7 @@ ${html}
                 className="icon-btn"
                 onClick={() => setFileMenuOpen(!fileMenuOpen)}
               >
-                📄
+                <FilePlus2 size={15} />
               </button>
               {fileMenuOpen && (
                 <div style={{
@@ -609,32 +616,34 @@ ${html}
                       if (n) handleCreateFile(n);
                       setFileMenuOpen(false);
                     }}
+                    className="menu-item"
                     style={{
                       width: "100%", padding: "8px 12px", border: "none",
                       background: "transparent", color: "var(--text-primary)",
                       fontSize: "12px", cursor: "pointer", textAlign: "left",
                       borderRadius: "4px", marginBottom: "2px",
                     }}
-                    onMouseEnter={(e) => e.target.style.background = "rgba(0,212,255,0.1)"}
+                    onMouseEnter={(e) => e.target.style.background = "rgba(255,255,255,0.1)"}
                     onMouseLeave={(e) => e.target.style.background = "transparent"}
                   >
-                    ✏️ Create File
+                    <FilePlus2 size={13} /> Create File
                   </button>
                   <button
                     onClick={() => {
                       fileInputRef.current?.click();
                       setFileMenuOpen(false);
                     }}
+                    className="menu-item"
                     style={{
                       width: "100%", padding: "8px 12px", border: "none",
                       background: "transparent", color: "var(--text-primary)",
                       fontSize: "12px", cursor: "pointer", textAlign: "left",
                       borderRadius: "4px",
                     }}
-                    onMouseEnter={(e) => e.target.style.background = "rgba(0,212,255,0.1)"}
+                    onMouseEnter={(e) => e.target.style.background = "rgba(255,255,255,0.1)"}
                     onMouseLeave={(e) => e.target.style.background = "transparent"}
                   >
-                    📥 Upload File
+                    <Upload size={13} /> Upload File
                   </button>
                 </div>
               )}
@@ -645,7 +654,7 @@ ${html}
                 className="icon-btn"
                 onClick={() => setFolderMenuOpen(!folderMenuOpen)}
               >
-                📁
+                <FolderPlus size={15} />
               </button>
               {folderMenuOpen && (
                 <div style={{
@@ -660,32 +669,34 @@ ${html}
                       if (n) handleCreateFolder(n);
                       setFolderMenuOpen(false);
                     }}
+                    className="menu-item"
                     style={{
                       width: "100%", padding: "8px 12px", border: "none",
                       background: "transparent", color: "var(--text-primary)",
                       fontSize: "12px", cursor: "pointer", textAlign: "left",
                       borderRadius: "4px", marginBottom: "2px",
                     }}
-                    onMouseEnter={(e) => e.target.style.background = "rgba(0,212,255,0.1)"}
+                    onMouseEnter={(e) => e.target.style.background = "rgba(255,255,255,0.1)"}
                     onMouseLeave={(e) => e.target.style.background = "transparent"}
                   >
-                    ✏️ Create Folder
+                    <FolderPlus size={13} /> Create Folder
                   </button>
                   <button
                     onClick={() => {
                       folderInputRef.current?.click();
                       setFolderMenuOpen(false);
                     }}
+                    className="menu-item"
                     style={{
                       width: "100%", padding: "8px 12px", border: "none",
                       background: "transparent", color: "var(--text-primary)",
                       fontSize: "12px", cursor: "pointer", textAlign: "left",
                       borderRadius: "4px",
                     }}
-                    onMouseEnter={(e) => e.target.style.background = "rgba(0,212,255,0.1)"}
+                    onMouseEnter={(e) => e.target.style.background = "rgba(255,255,255,0.1)"}
                     onMouseLeave={(e) => e.target.style.background = "transparent"}
                   >
-                    📥 Upload Folder
+                    <Upload size={13} /> Upload Folder
                   </button>
                 </div>
               )}
@@ -719,7 +730,7 @@ ${html}
 
         {/* Users */}
         <div className="sidebar-section">
-          <div className="section-title">👥 Users in Room</div>
+          <div className="section-title"><span className="section-title-label"><Users size={13} /> Users in Room</span></div>
           <ul className="users-list">
             {users.map((u, i) => (
               <li key={i} className="user-item"><span className="user-dot" />{u}</li>
@@ -731,13 +742,13 @@ ${html}
 
         <div className="sidebar-actions">
           <button className="btn-compiler" onClick={handleRunCompiler} style={{
-            background: "#10b981", color: "#fff", border: "none", padding: "8px 12px",
-            borderRadius: "6px", cursor: "pointer", fontWeight: "500", marginBottom: "8px", width: "100%"
+            background: "#ffffff", color: "#000", border: "none", padding: "8px 12px",
+            borderRadius: "8px", cursor: "pointer", fontWeight: "600", marginBottom: "8px", width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px"
           }}>
-            ▶️ Run Compiler
+            <Play size={14} /> Run Compiler
           </button>
           <button className={`btn-minimap ${minimapEnabled ? "on" : "off"}`} onClick={() => setMinimapEnabled(p => !p)}>
-            {minimapEnabled ? "🗺️ Minimap ON" : "🗺️ Minimap OFF"}
+            <MapIcon size={13} /> Minimap {minimapEnabled ? "ON" : "OFF"}
           </button>
           <button className={`btn-autosave ${autoSave ? "on" : "off"}`} onClick={() => {
             const key = roomId || 'global';
@@ -745,10 +756,10 @@ ${html}
             setAutoSave(nv);
             try { localStorage.setItem(`autosave_${key}`, nv); } catch (e) { /* ignore */ }
           }}>
-            {autoSave ? "💾 Auto-save ON" : "💾 Auto-save OFF"}
+            <Save size={13} /> Auto-save {autoSave ? "ON" : "OFF"}
           </button>
-          <button className="btn-leave" onClick={leaveRoom}>🚪 Leave Room</button>
-          <button className="btn-logout" onClick={handleLogout}>👤 {user.username} · Logout</button>
+          <button className="btn-leave" onClick={leaveRoom}><DoorOpen size={13} /> Leave Room</button>
+          <button className="btn-logout" onClick={handleLogout}><CircleUserRound size={13} /> {user.username} · Logout</button>
         </div>
 
       </div>
@@ -764,10 +775,10 @@ ${html}
         {currentFile ? (
           <Editor
             height="100%" language={language} value={code}
-            onChange={handleCodeChange} onMount={handleEditorDidMount} theme="vs-dark"
+            onChange={handleCodeChange} onMount={handleEditorDidMount} theme="lp-dark"
             options={{
               minimap: { enabled: minimapEnabled, side: "right", size: "proportional", showSlider: "always" },
-              fontSize: 14, fontFamily: "JetBrains Mono, Fira Code, monospace",
+              fontSize: 14, fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
               suggestOnTriggerCharacters: true,
               quickSuggestions: { other: true, comments: true, strings: true },
               acceptSuggestionOnEnter: "on", tabCompletion: "on",
@@ -778,7 +789,7 @@ ${html}
           />
         ) : (
           <div className="no-file-selected">
-            <div className="nfs-icon">📂</div>
+            <div className="nfs-icon"><Logo size={56} /></div>
             <h2>No file selected</h2>
             <p>Create or select a file from the explorer</p>
           </div>

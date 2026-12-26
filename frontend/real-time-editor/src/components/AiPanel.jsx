@@ -13,6 +13,7 @@ import {
   UserRound,
   Loader2,
 } from "lucide-react";
+import { API_URL } from '../config.js';
 
 const HISTORY_KEY = "ai_chat_history";
 const MAX_HISTORY = 50;
@@ -70,7 +71,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
     setLoading(true);
 
     try {
-      const res = await fetch("http://localhost:5003/api/ai/ask", {
+      const res = await fetch(`${API_URL}/api/ai/ask`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -127,7 +128,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
             padding: "6px 8px",
             borderRadius: "6px",
             border: `1px solid ${activeTab === "chat" ? "var(--accent)" : "transparent"}`,
-            background: activeTab === "chat" ? "rgba(0,212,255,0.12)" : "transparent",
+            background: activeTab === "chat" ? "rgba(255,255,255,0.12)" : "transparent",
             color: activeTab === "chat" ? "var(--accent)" : "var(--text-muted)",
             fontSize: "11px",
             cursor: "pointer",
@@ -143,7 +144,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
             padding: "6px 8px",
             borderRadius: "6px",
             border: `1px solid ${activeTab === "history" ? "var(--accent)" : "transparent"}`,
-            background: activeTab === "history" ? "rgba(0,212,255,0.12)" : "transparent",
+            background: activeTab === "history" ? "rgba(255,255,255,0.12)" : "transparent",
             color: activeTab === "history" ? "var(--accent)" : "var(--text-muted)",
             fontSize: "11px",
             cursor: "pointer",
@@ -195,7 +196,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
                       msg.role === "user"
                         ? "linear-gradient(135deg, var(--accent), var(--accent-light))"
                         : "var(--bg-tertiary)",
-                    color: msg.role === "user" ? "#0a0c0f" : "var(--text-primary)",
+                    color: msg.role === "user" ? "#000000" : "var(--text-primary)",
                     border: msg.role === "user" ? "none" : "1px solid var(--border)",
                   }}
                 >
@@ -236,7 +237,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
                 borderRadius: 6,
                 border: "none",
                 background: loading ? "var(--border)" : "var(--accent)",
-                color: loading ? "var(--text-muted)" : "#0a0c0f",
+                color: loading ? "var(--text-muted)" : "#000000",
                 cursor: loading ? "not-allowed" : "pointer",
               }}
               onClick={() => sendMessage("chat")}
@@ -262,7 +263,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
                   style={{
                     border: "none",
                     background: "transparent",
-                    color: "#ff4d6a",
+                    color: "#dc2626",
                     cursor: "pointer",
                     fontSize: 11,
                     display: "inline-flex",
@@ -325,7 +326,7 @@ const AiPanel = ({ code, roomId, embedded = false }) => {
           <div style={{ display: "flex", alignItems: "center", gap: 6, color: "var(--accent-light)", fontSize: 12, fontWeight: 600 }}>
             <Bot size={14} /> AI Assistant
             {history.length > 0 && (
-              <span style={{ fontSize: 9, background: "var(--accent)", color: "#0a0c0f", padding: "1px 5px", borderRadius: 8 }}>
+              <span style={{ fontSize: 9, background: "var(--accent)", color: "#000000", padding: "1px 5px", borderRadius: 8 }}>
                 {history.length}
               </span>
             )}

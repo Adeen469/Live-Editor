@@ -8,6 +8,7 @@ import {
   RefreshCw,
   ChevronRight,
 } from "lucide-react";
+import { API_URL } from '../config.js';
 
 const FileUploadManager = ({ roomId }) => {
   const [items, setItems] = useState([]);
@@ -24,7 +25,7 @@ const FileUploadManager = ({ roomId }) => {
       params.append("roomId", roomId);
       if (uploadId) params.append("uploadId", uploadId);
 
-      const res = await fetch(`http://localhost:5003/api/uploads/list?${params}`, {
+      const res = await fetch(`${API_URL}/api/uploads/list?${params}`, {
         credentials: "include",
       });
       const data = await res.json();
@@ -49,7 +50,7 @@ const FileUploadManager = ({ roomId }) => {
       }
       formData.append("roomId", roomId);
 
-      const res = await fetch("http://localhost:5003/api/uploads/upload", {
+      const res = await fetch(`${API_URL}/api/uploads/upload`, {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -79,7 +80,7 @@ const FileUploadManager = ({ roomId }) => {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5003/api/uploads/create-folder", {
+      const res = await fetch(`${API_URL}/api/uploads/create-folder`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -111,7 +112,7 @@ const FileUploadManager = ({ roomId }) => {
 
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:5003/api/uploads/delete", {
+      const res = await fetch(`${API_URL}/api/uploads/delete`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -255,7 +256,7 @@ const FileUploadManager = ({ roomId }) => {
               borderRadius: "4px",
               background: "var(--accent)",
               border: "none",
-              color: "#0a0c0f",
+              color: "#000000",
               cursor: loading ? "not-allowed" : "pointer",
               fontSize: "11px",
               fontWeight: 600,

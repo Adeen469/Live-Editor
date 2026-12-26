@@ -66,10 +66,10 @@ router.get('/google', passport.authenticate('google', { scope: ['profile', 'emai
 
 // Google Callback
 router.get('/google/callback',
-    passport.authenticate('google', { failureRedirect: 'http://localhost:4000' }), // Redirect to frontend on failure
+    passport.authenticate('google', { failureRedirect: process.env.FRONTEND_URL || 'http://localhost:4000' }), // Redirect to frontend on failure
     (req, res) => {
         // Successful authentication
-        res.redirect('http://localhost:4000'); // Redirect to frontend
+        res.redirect(process.env.FRONTEND_URL || 'http://localhost:4000'); // Redirect to frontend
     }
 );
 
@@ -78,9 +78,9 @@ router.get('/github', passport.authenticate('github', { scope: ['user:email'] })
 
 // GitHub Callback
 router.get('/github/callback',
-    passport.authenticate('github', { failureRedirect: 'http://localhost:4000' }),
+    passport.authenticate('github', { failureRedirect: process.env.FRONTEND_URL || 'http://localhost:4000' }),
     (req, res) => {
-        res.redirect('http://localhost:4000');
+        res.redirect(process.env.FRONTEND_URL || 'http://localhost:4000');
     }
 );
 

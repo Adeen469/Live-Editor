@@ -1,5 +1,8 @@
 import { useState } from 'react';
 import './RoomManager.css';
+import { API_URL } from '../config.js';
+import Logo from './Logo';
+import { Plus, LogIn, CircleCheck, Copy, ArrowRight, Hash, KeyRound, LogOut } from 'lucide-react';
 
 const RoomManager = ({ onRoomReady, onLogout }) => {
     const [activeTab, setActiveTab] = useState('create'); // 'create' or 'join'
@@ -33,7 +36,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
         setLoading(true);
 
         try {
-            const response = await fetch('http://localhost:5003/api/rooms/create', {
+            const response = await fetch(`${API_URL}/api/rooms/create`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
@@ -78,7 +81,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
         setLoading(true);
 
         try {
-            const response = await fetch('http://localhost:5003/api/rooms/join', {
+            const response = await fetch(`${API_URL}/api/rooms/join`, {
                 method: 'POST',
                 credentials: 'include',
                 headers: { 'Content-Type': 'application/json' },
@@ -108,6 +111,9 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
     return (
         <div className="room-manager">
             <div className="room-manager-header">
+                <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '12px' }}>
+                    <Logo size={44} wordmark />
+                </div>
                 <h2>Collaborative Room</h2>
                 <p>Create a new room or join an existing one</p>
             </div>
@@ -121,7 +127,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                         setGeneratedRoomId('');
                     }}
                 >
-                    Create Room
+                    <Plus size={14} /> Create Room
                 </button>
                 <button
                     className={`tab ${activeTab === 'join' ? 'active' : ''} `}
@@ -130,7 +136,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                         setError('');
                     }}
                 >
-                    Join Room
+                    <LogIn size={14} /> Join Room
                 </button>
             </div>
 
@@ -140,14 +146,14 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                 <div className="tab-content">
                     {generatedRoomId ? (
                         <div className="room-created">
-                            <div className="success-icon">✓</div>
+                            <div className="success-icon"><CircleCheck size={40} color="#059669" /></div>
                             <h3>Room Created Successfully!</h3>
                             <div className="room-id-display">
                                 <label>Room ID:</label>
                                 <div className="room-id-value">
                                     <code>{generatedRoomId}</code>
                                     <button onClick={copyToClipboard} className="copy-btn">
-                                        📋 Copy
+                                        <Copy size={13} /> Copy
                                     </button>
                                 </div>
                             </div>
@@ -158,13 +164,13 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                                 className="action-btn primary"
                                 onClick={() => onRoomReady(generatedRoomId)}
                             >
-                                Enter Room →
+                                Enter Room <ArrowRight size={14} />
                             </button>
                         </div>
                     ) : (
                         <form onSubmit={handleCreateRoom}>
                             <div className="form-group">
-                                <label>Create 6-Digit PIN</label>
+                                <label><KeyRound size={12} /> Create 6-Digit PIN</label>
                                 <input
                                     type="password"
                                     value={createPin}
@@ -178,7 +184,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                             </div>
 
                             <div className="form-group">
-                                <label>Confirm PIN</label>
+                                <label><KeyRound size={12} /> Confirm PIN</label>
                                 <input
                                     type="password"
                                     value={confirmPin}
@@ -202,7 +208,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                 <div className="tab-content">
                     <form onSubmit={handleJoinRoom}>
                         <div className="form-group">
-                            <label>Room ID</label>
+                            <label><Hash size={12} /> Room ID</label>
                             <input
                                 type="text"
                                 value={joinRoomId}
@@ -217,7 +223,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
                         </div>
 
                         <div className="form-group">
-                            <label>6-Digit PIN</label>
+                            <label><KeyRound size={12} /> 6-Digit PIN</label>
                             <input
                                 type="password"
                                 value={joinPin}
@@ -238,7 +244,7 @@ const RoomManager = ({ onRoomReady, onLogout }) => {
 
             {onLogout && (
                 <button onClick={onLogout} className="logout-btn">
-                    Logout
+                    <LogOut size={13} /> Logout
                 </button>
             )}
         </div>
